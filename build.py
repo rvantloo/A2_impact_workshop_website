@@ -35,6 +35,8 @@ if len(tab_title) != 1:
 event_details = lines("event.txt")
 if len(event_details) != 1:
     raise ValueError("event.txt must contain one line with the event date and location")
+if not (ROOT / "assets" / "workshop.ics").is_file():
+    raise FileNotFoundError("assets/workshop.ics is required for the calendar download")
 paras = ["\n".join(line.strip() for line in p.strip().splitlines())
          for p in "\n".join(intro[2:]).split("\n\n") if p.strip()]
 intro_html = ""
@@ -134,7 +136,10 @@ html = f"""<!DOCTYPE html>
   <div class="intro-content">
     <h1>{e(title)}</h1>
     <p><strong>{e(subtitle)}</strong></p>
-    <p class="event-details">{e(event_details[0])}</p>
+    <div class="header-actions">
+      <a class="button calendar-button" href="assets/workshop.ics" download>Download calender invite: · {e(event_details[0])}</a>
+      <a class="button" href="{e(sub_link)}" target="_blank" rel="noopener">Register now</a>
+    </div>
   </div>
 </header>
 <nav>

@@ -57,4 +57,7 @@
   .button:hover { background:#711118; }
   .button:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
   .intro p { max-width:720px; margin:.5rem auto; }
-  .intro .event-details { display:inline-block; margin:1rem auto 0; padding:.4rem 1rem; border-radius:2rem; background:#fcbba1; font-weight:700; }
+  .header-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.75rem; margin-top:1rem; }
+  .header-actions .button { margin:0; max-width:100%; }
+  .calendar-button { background:#fcbba1; color:var(--ink); }
+  .calendar-button:hover { background:#f7aa8b; }

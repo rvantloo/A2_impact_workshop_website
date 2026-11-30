@@ -2,7 +2,7 @@
 
 A simple, dependency-free one-page website for organizing a one-day workshop on making climate impact. The workshop is organized around three categories: **Society**, **Policy** and **Technology**.
 
-The page contains (in order): title, subtitle and event details, navigation, workshop introduction and activities, subscribe call-to-action, pathway figure, speakers, schedule, contact details and reading sources, followed by partner logos.
+The page contains (in order): title, subtitle, calendar download and registration buttons, navigation, workshop introduction and activities, subscribe call-to-action, pathway figure, speakers, schedule, contact details and reading sources, followed by partner logos.
 
 ## How it works
 
@@ -13,7 +13,7 @@ impact_website/
 ├── build.py                  # generates index.html from content/
 ├── open                      # starts a local web server (localhost)
 ├── index.html                # GENERATED – do not edit by hand
-├── assets/                   # climate stripes, pathway figure and logos
+├── assets/                   # artwork, logos and calendar invite
 └── content/
     ├── intro.txt             # title, subtitle, introduction text
     ├── tab_title.txt         # browser tab title
@@ -87,7 +87,7 @@ In all files, empty lines and lines starting with `#` are ignored (except in `so
 - Wrap words in `**` to make them bold, for example `**society**`
 
 ### `event.txt`
-One line with the date and location shown in the header. If these change, also update the text in `subscribe.txt`.
+One line with the date and location shown in the calendar download button. If these change, also update the text in `subscribe.txt` and replace `assets/workshop.ics` with an updated calendar invite. The invite is publicly downloadable.
 
 ### `tab_title.txt`
 One line with the title shown in the browser tab, independent of the page heading. The tab icon is `assets/favicon.png`.

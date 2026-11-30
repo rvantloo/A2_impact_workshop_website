@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Microsoft//Outlook Web//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:clientid:d52ee2ea-36ee-df71-75f2-8c1b0c7ce610
+DTSTAMP:20261130T110000Z
+DTSTART:20270420T070000Z
+DTEND:20270420T150000Z
+SUMMARY:Workshop: the roads towards climate impact
+LOCATION:Wageningen University and Research\, room: to be announched
+DESCRIPTION:The roads towards climate impactA one-day workshop on Society\,
+  Policy and TechnologyMost scientists agree more climate action is needed\
+ , but it is unclear which path leads to the most impact.\nIn this workshop
+ \, we will tackle this issue by discussing impact pathways through three l
+ enses: society\, technology\, and policy.All practical information will be
+  announced: https://a2-impact-workshop-website.ruben-vantloo.workers.dev/F
+ or questions\, feel free to contact us:ruben.vantloo@wur.nllucas.hulsman@w
+ ur.nlmarloes.vandriel@wur.nl
+X-ALT-DESC;FMTTYPE=text/html:<div style="font-family: Aptos\, Aptos_Embedde
+ dFont\, Aptos_MSFontService\, Calibri\, Helvetica\, sans-serif\; font-size
+ : 10pt\; color: rgb(0\, 0\, 0)\;"><b>The roads towards climate impact</b><
+ /div><div style="font-family: Aptos\, Aptos_EmbeddedFont\, Aptos_MSFontSer
+ vice\, Calibri\, Helvetica\, sans-serif\; font-size: 10pt\; color: rgb(0\,
+  0\, 0)\;">A one-day workshop on Society\, Policy and Technology</div><div
+  style="font-family: Aptos\, Aptos_EmbeddedFont\, Aptos_MSFontService\, Ca
+ libri\, Helvetica\, sans-serif\; font-size: 10pt\; color: rgb(0\, 0\, 0)\;
+ "><b><i><br></i></b></div><div style="font-family: Aptos\, Aptos_EmbeddedF
+ ont\, Aptos_MSFontService\, Calibri\, Helvetica\, sans-serif\; font-size: 
+ 10pt\; color: rgb(0\, 0\, 0)\;"><i>Most scientists agree more climate acti
+ on is needed\, but it is unclear which path leads to the most impact.\nIn 
+ this workshop\, we will tackle this issue by discussing impact pathways th
+ rough three lenses: society\, technology\, and policy.</i></div><div style
+ ="font-family: Aptos\, Aptos_EmbeddedFont\, Aptos_MSFontService\, Calibri\
+ , Helvetica\, sans-serif\; font-size: 10pt\; color: rgb(0\, 0\, 0)\;"><b><
+ br></b></div><div class="elementToProof" style="font-family: Aptos\, Aptos
+ _EmbeddedFont\, Aptos_MSFontService\, Calibri\, Helvetica\, sans-serif\; f
+ ont-size: 10pt\; color: rgb(0\, 0\, 0)\;">All practical information will b
+ e announced: <a href="https://a2-impact-workshop-website.ruben-vantloo.wor
+ kers.dev/" id="OWA678a83f3-ff5c-9b1a-9dcf-ad0807eff7df" class="OWAAutoLink
+ ">https://a2-impact-workshop-website.ruben-vantloo.workers.dev/</a></div><
+ div class="elementToProof" style="font-family: Aptos\, Aptos_EmbeddedFont\
+ , Aptos_MSFontService\, Calibri\, Helvetica\, sans-serif\; font-size: 10pt
+ \; color: rgb(0\, 0\, 0)\;"><br></div><div class="elementToProof" style="f
+ ont-family: Aptos\, Aptos_EmbeddedFont\, Aptos_MSFontService\, Calibri\, H
+ elvetica\, sans-serif\; font-size: 10pt\; color: rgb(0\, 0\, 0)\;">For que
+ stions\, feel free to contact us:</div><div class="elementToProof" style="
+ font-family: Aptos\, Aptos_EmbeddedFont\, Aptos_MSFontService\, Calibri\, 
+ Helvetica\, sans-serif\; font-size: 10pt\; color: rgb(0\, 0\, 0)\;">ruben.
+ vantloo@wur.nl</div><div class="elementToProof" style="font-family: Aptos\
+ , Aptos_EmbeddedFont\, Aptos_MSFontService\, Calibri\, Helvetica\, sans-se
+ rif\; font-size: 10pt\; color: rgb(0\, 0\, 0)\;">lucas.hulsman@wur.nl</div
+ ><div class="elementToProof" style="font-family: Aptos\, Aptos_EmbeddedFon
+ t\, Aptos_MSFontService\, Calibri\, Helvetica\, sans-serif\; font-size: 10
+ pt\; color: rgb(0\, 0\, 0)\;">marloes.vandriel@wur.nl</div>
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

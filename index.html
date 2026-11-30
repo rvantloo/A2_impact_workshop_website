@@ -64,7 +64,10 @@
   .button:hover { background:#711118; }
   .button:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
   .intro p { max-width:720px; margin:.5rem auto; }
-  .intro .event-details { display:inline-block; margin:1rem auto 0; padding:.4rem 1rem; border-radius:2rem; background:#fcbba1; font-weight:700; }
+  .header-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.75rem; margin-top:1rem; }
+  .header-actions .button { margin:0; max-width:100%; }
+  .calendar-button { background:#fcbba1; color:var(--ink); }
+  .calendar-button:hover { background:#f7aa8b; }
 </style>
 </head>
 <body>
@@ -73,7 +76,10 @@
   <div class="intro-content">
     <h1>The roads towards climate impact</h1>
     <p><strong>A one-day workshop on Society, Policy and Technology</strong></p>
-    <p class="event-details">20 April 2027 · Wageningen</p>
+    <div class="header-actions">
+      <a class="button calendar-button" href="assets/workshop.ics" download>Download calender invite: · 20 April 2027 · Wageningen</a>
+      <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSd7zu8Hmi_ZUpH60IIOSS9MMtPsSBDTPukxrzFDw3ERn3IfjQ/viewform?usp=send_form" target="_blank" rel="noopener">Register now</a>
+    </div>
   </div>
 </header>
 <nav>
@@ -138,7 +144,7 @@ In this workshop, we will tackle this issue by discussing impact pathways throug
   <ul class="contact-list">
 <li><strong>Ruben van &#x27;t Loo</strong><a href="mailto:ruben.vantloo@wur.nl">ruben.vantloo@wur.nl</a></li>
 <li><strong>Marloes van Driel</strong><a href="mailto:marloes.vandriel@wur.nl">marloes.vandriel@wur.nl</a></li>
-<li><strong>Lucas Hulasman</strong><a href="mailto:lucas.hulsman@wur.nl">lucas.hulsman@wur.nl</a></li>
+<li><strong>Lucas Hulsman</strong><a href="mailto:lucas.hulsman@wur.nl">lucas.hulsman@wur.nl</a></li>
   </ul>
 </section>
 <section id="sources">
