@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+website_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+port="${1:-8000}"
+log_file="/tmp/enso26-http-${port}.log"
+
+cd "$website_dir"
+nohup python -m http.server "$port" >"$log_file" 2>&1 &
+server_pid=$!
+
+echo "ENSO26 website running at http://localhost:${port}/"
+echo "PID: ${server_pid}"
+echo "Log: ${log_file}"

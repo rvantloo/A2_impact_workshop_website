@@ -1,0 +1,33 @@
+
+  :root { --people:#d9822b; --politics:#3a6ea5; --tech:#2e8b57; --ink:#1f2933; --bg:#f6f8f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { background:linear-gradient(135deg,#1d4e3a,#2e8b57); color:#fff; padding:3rem 1.5rem; text-align:center; }
+  header h1 { margin:0 0 .5rem; }
+  nav { background:#fff; position:sticky; top:0; text-align:center; padding:.6rem; box-shadow:0 1px 4px #0002; }
+  nav a { margin:0 1rem; color:var(--ink); text-decoration:none; font-weight:600; }
+  main { max-width:960px; margin:auto; padding:1rem 1.5rem 3rem; }
+  section { margin-top:2.5rem; }
+  h2 { border-bottom:3px solid #2e8b57; padding-bottom:.3rem; }
+  .tag { display:inline-block; color:#fff; border-radius:1rem; padding:.1rem .7rem; font-size:.8rem; font-weight:600; }
+  .people { background:var(--people); } .politics { background:var(--politics); } .technology { background:var(--tech); }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { padding:.7rem; border:1px solid #dde3e0; text-align:left; }
+  th { background:#eef2f0; }
+  td.empty { color:#8a948f; font-style:italic; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1rem; }
+  .card { background:#fff; border-radius:8px; padding:1rem; box-shadow:0 1px 4px #0002; }
+  .card h3 { margin:.5rem 0 .1rem; }
+  .card .role { color:#5f6b66; font-size:.9rem; margin:0 0 .5rem; }
+  .avatar { width:56px; height:56px; border-radius:50%; background:#cfd8d3; float:right; }
+  h3.cat { margin-top:1.5rem; }
+  ul.sources { list-style:none; padding:0; }
+  ul.sources li { background:#fff; margin:.5rem 0; padding:.7rem 1rem; border-radius:6px; box-shadow:0 1px 3px #0002; }
+  .type { text-transform:uppercase; font-size:.7rem; letter-spacing:.05em; color:#5f6b66; margin-right:.4rem; }
+  .desc { display:block; color:#5f6b66; font-size:.9rem; }
+  footer { text-align:center; color:#5f6b66; padding:2rem; }
+  .subscribe { background:linear-gradient(135deg,#1d4e3a,#2e8b57); color:#fff; border-radius:10px; padding:2rem; text-align:center; }
+  .subscribe h2 { border:none; margin-top:0; }
+  .button { display:inline-block; margin-top:1rem; background:#fff; color:#1d4e3a; font-weight:700; padding:.8rem 2rem; border-radius:2rem; text-decoration:none; }
+  .button:hover { background:#e6f4ec; }
+  .intro p { max-width:720px; margin:.5rem auto; }

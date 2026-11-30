@@ -1,0 +1,10 @@
+# One session per line:  time | session | category (People / Politics / Technology, optional)
+# Lines starting with # are ignored.
+09:00 | To be announced |
+10:00 | To be announced |
+11:00 | To be announced |
+12:00 | Lunch |
+13:00 | To be announced |
+14:00 | To be announced |
+15:00 | To be announced |
+16:00 | Closing & drinks |
