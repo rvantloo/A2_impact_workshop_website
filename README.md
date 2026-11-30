@@ -16,6 +16,7 @@ impact_website/
 ├── assets/                   # climate stripes, pathway figure and logos
 └── content/
     ├── intro.txt             # title, subtitle, introduction text
+    ├── tab_title.txt         # browser tab title
     ├── event.txt             # event date and location shown in the header
     ├── activities.txt        # workshop activity cards
     ├── subscribe.txt         # subscribe heading, button label, text
@@ -87,6 +88,9 @@ In all files, empty lines and lines starting with `#` are ignored (except in `so
 
 ### `event.txt`
 One line with the date and location shown in the header. If these change, also update the text in `subscribe.txt`.
+
+### `tab_title.txt`
+One line with the title shown in the browser tab, independent of the page heading. The tab icon is `assets/favicon.png`.
 
 ### `activities.txt`
 One activity card per line:

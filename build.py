@@ -29,6 +29,9 @@ def tag(c):
 # Intro: line 1 title, line 2 subtitle, rest paragraphs
 intro = (C / "intro.txt").read_text(encoding="utf-8").strip().splitlines()
 title, subtitle = intro[0].strip(), intro[1].strip()
+tab_title = lines("tab_title.txt")
+if len(tab_title) != 1:
+    raise ValueError("tab_title.txt must contain one line with the browser tab title")
 event_details = lines("event.txt")
 if len(event_details) != 1:
     raise ValueError("event.txt must contain one line with the event date and location")
@@ -121,7 +124,8 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
+<title>{e(tab_title[0])}</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <style>{css}</style>
 </head>
 <body>
