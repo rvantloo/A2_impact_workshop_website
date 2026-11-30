@@ -1,10 +1,12 @@
-# One session per line:  time | session | category (People / Politics / Technology, optional)
+# One session per line: time | session | speaker (optional)
 # Lines starting with # are ignored.
-09:00 | To be announced |
-10:00 | To be announced |
-11:00 | To be announced |
-12:00 | Lunch |
-13:00 | To be announced |
-14:00 | To be announced |
-15:00 | To be announced |
-16:00 | Closing & drinks |
+09:15 - 09:45 | Arrival with coffee |
+09:45 - 10:00 | Welcome | To be announced
+10:00 - 11:00 | Setting the stage: expert talks on the three themes | To be announced
+11:00 - 11:15 | Coffee break |
+11:15 - 12:15 | Interactive session: mapping the impact landscape | To be announced
+12:15 - 13:15 | Lunch |
+13:15 - 14:45 | Main speaker talks and questions | To be announced
+14:45 - 15:00 | Coffee break |
+15:00 - 16:00 | Panel discussion | To be announced
+16:00 - 17:00 | Closure and drinks | To be announced

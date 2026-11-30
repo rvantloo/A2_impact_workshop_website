@@ -1,4 +1,21 @@
-# CATEGORY: People drive change
+# CATEGORY: Policy
+
+podcast | Weekly climate press conference (idea from two scientists) | https://open.spotify.com/episode/5zZF2FJhudDJrFs7V9ZoKy | Podcast episode on a proposed weekly climate press conference
+article | Wat radicaal groen was in 2010 is nu de norm | https://decorrespondent.nl/17221/wat-radicaal-groen-was-in-2010-is-nu-de-norm-en-juist-daardoor-lijkt-klimaatbeleid-stil-te-staan/4a799e63-d617-075f-0feb-8f675d086e38 | What politics has achieved, even though it feels like too little
+article | Het optimisme van Robbert Dijkgraaf dat technologie ons zal redden... | https://www.parool.nl/columns-opinie/opinie-het-optimisme-van-robbert-dijkgraaf-dat-technologie-ons-zal-redden-van-klimaatverandering-maakt-meer-kapot-dan-ons-lief-is~bdb21af4/ | Opinion piece (Guus Dix and Sander Otte): abolish fossil subsidies, close Tata Steel
+
+# CATEGORY: Technology
+
+podcast | Why flying isn't going away (TU/e) | https://open.spotify.com/episode/1G0yx397rH9pGghzOCo7mw | Why we need innovation for aviation
+podcast | Podcast episode featuring Landahand | https://open.spotify.com/episode/2qJZcCYT7OaMGGqdtwgT3k | Episode that opens with a Landahand ad
+article | Emma Kloppert: defining success in a new way | https://lnkd.in/p/ek9A8XGk | A new kind of "Forbes 500"
+
+startup | Weco | (no link yet) | Wave energy
+startup | Carbyon | (no link yet) | Filtering CO2 from the air
+startup | Elasian | (no link yet) | Electric flying
+startup | Rift | (no link yet) | Iron powder batteries for industry
+
+# CATEGORY: Society
 
 article | Making science more personal increases trust | https://www.uva.nl/shared-content/uva/en/news/press-releases/2025/01/making-science-more-personal-increases-trust.html | UvA study: personal communication builds trust in science
 article | Emphasis on scientific consensus has clear effect (study in 27 countries) | https://www.uva.nl/content/nieuws/persberichten/2024/08/studie-in-27-landen-nadruk-op-consensus-onder-klimaatwetenschappers-heeft-duidelijk-effect.html | UvA study: stressing consensus among climate scientists works
@@ -9,22 +26,3 @@ article | The middle majority drives change | https://lnkd.in/p/ePbKFffA | On th
 event | Helga van Leur en Reint Jan Renes over de onlogica van ons klimaatgedrag | https://www.hva.nl/evenementen/2026/8/helga-van-leur-en-reint-jan-renes-over-de-onlogica-van-ons-klimaatgedrag | HvA event on the illogic of our climate behaviour
 tool | Startgids Wetenschap en Samenleving | https://wetenschapensamenleving.nl/tools/startgids/ | Starter guide by Erik van Sebille and others
 tool | Klimaathelpdesk | https://www.klimaathelpdesk.org/ | Ask a question, get an answer from an expert
-
-# CATEGORY: Regulations and subsidies drive change
-
-podcast | Weekly climate press conference (idea from two scientists) | https://open.spotify.com/episode/5zZF2FJhudDJrFs7V9ZoKy | Podcast episode on a proposed weekly climate press conference
-article | Wat radicaal groen was in 2010 is nu de norm | https://decorrespondent.nl/17221/wat-radicaal-groen-was-in-2010-is-nu-de-norm-en-juist-daardoor-lijkt-klimaatbeleid-stil-te-staan/4a799e63-d617-075f-0feb-8f675d086e38 | What politics has achieved, even though it feels like too little
-article | Het optimisme van Robbert Dijkgraaf dat technologie ons zal redden... | https://www.parool.nl/columns-opinie/opinie-het-optimisme-van-robbert-dijkgraaf-dat-technologie-ons-zal-redden-van-klimaatverandering-maakt-meer-kapot-dan-ons-lief-is~bdb21af4/ | Opinion piece (Guus Dix and Sander Otte): abolish fossil subsidies, close Tata Steel
-
-# CATEGORY: Innovation drives change
-
-podcast | Why flying isn't going away (TU/e) | https://open.spotify.com/episode/1G0yx397rH9pGghzOCo7mw | Why we need innovation for aviation
-podcast | Podcast episode featuring Landahand | https://open.spotify.com/episode/2qJZcCYT7OaMGGqdtwgT3k | Episode that opens with a Landahand ad
-article | Emma Kloppert: defining success in a new way | https://lnkd.in/p/ek9A8XGk | A new kind of "Forbes 500"
-
-# CATEGORY: Startups to know
-
-startup | Weco | (no link yet) | Wave energy
-startup | Carbyon | (no link yet) | Filtering CO2 from the air
-startup | Elasian | (no link yet) | Electric flying
-startup | Rift | (no link yet) | Iron powder batteries for industry

@@ -61,7 +61,7 @@ rows = ""
 for l in lines("schedule.txt"):
     p = [x.strip() for x in l.split("|")] + ["", ""]
     cls = ' class="empty"' if "to be announced" in p[1].lower() else ""
-    rows += f"<tr><td>{e(p[0])}</td><td{cls}>{e(p[1])}</td><td>{tag(p[2])}</td></tr>\n"
+    rows += f"<tr><td>{e(p[0])}</td><td{cls}>{e(p[1])}</td><td>{e(p[2])}</td></tr>\n"
 
 # Speakers
 cards = ""
@@ -91,16 +91,20 @@ for raw in (C / "sources.txt").read_text(encoding="utf-8").splitlines():
     if m:
         if open_list:
             src += "</ul>\n"
-        src += f'<h3 class="cat">{e(m.group(1))}</h3>\n<ul class="sources">\n'
+        category = m.group(1)
+        src += f'<h3 class="cat">{e(category)}</h3>\n<ul class="sources source-{e(cat_class(category))}">\n'
         open_list = True
         continue
     if raw.startswith("#"):
         continue
     t, name, url, desc = ([x.strip() for x in raw.split("|", 3)] + ["", "", "", ""])[:4]
-    link = f'<a href="{e(url)}">{e(name)}</a>' if url.startswith("http") else f"<strong>{e(name)}</strong>"
     if not url.startswith("http") and url:
         desc = f"{desc} {url}".strip()
-    src += f'<li><span class="type">{e(t)}</span>{link}<span class="desc">{e(desc)}</span></li>\n'
+    content = f'<span class="type">{e(t)}</span><strong>{e(name)}</strong><span class="desc">{e(desc)}</span>'
+    if url.startswith("http"):
+        src += f'<li><a class="source-content" href="{e(url)}">{content}</a></li>\n'
+    else:
+        src += f'<li><div class="source-content">{content}</div></li>\n'
 if open_list:
     src += "</ul>\n"
 
@@ -160,7 +164,7 @@ html = f"""<!DOCTYPE html>
 <section id="schedule">
   <h2>Schedule</h2>
   <table>
-    <thead><tr><th>Time</th><th>Session</th><th>Category</th></tr></thead>
+    <thead><tr><th>Time</th><th>Session</th><th>Speaker</th></tr></thead>
     <tbody>
 {rows}    </tbody>
   </table>

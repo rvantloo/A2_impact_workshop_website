@@ -106,9 +106,9 @@ A single line with the URL the button links to.
 ### `schedule.txt`
 One session per line:
 ```
-time | session | category
+time | session | speaker
 ```
-The category (`Society`, `Policy` or `Technology`) is optional and shows as a colored tag. The older `People` and `Politics` categories are also supported. Sessions containing "To be announced" are shown greyed out.
+The speaker is optional and can be left blank for breaks or other activities. Sessions containing "To be announced" are shown greyed out.
 
 ### `speakers.txt`
 One speaker per line:
@@ -130,7 +130,8 @@ Grouped by category headings, followed by one source per line:
 type | title | url | short description
 ```
 - `type` is a free label, e.g. `article`, `podcast`, `event`, `tool`, `startup`.
-- If the URL is not a real link (e.g. `(no link yet)`), the title is shown as plain text.
+- Use `Policy`, `Technology` or `Society` as the category heading to give cards the matching theme color.
+- When a URL is provided, the entire card links to it. If the URL is not a real link (e.g. `(no link yet)`), the card is not clickable.
 
 ## Customizing the look
 
