@@ -1,24 +1,28 @@
 # Making Climate Impact – Workshop Website
 
-A simple, dependency-free one-page website for organizing a one-day workshop on making climate impact. The workshop is organized around three categories: **People**, **Politics** and **Technology**.
+A simple, dependency-free one-page website for organizing a one-day workshop on making climate impact. The workshop is organized around three categories: **Society**, **Policy** and **Technology**.
 
-The page contains (in order): intro, subscribe call-to-action, speakers, schedule and reading sources.
+The page contains (in order): title, subtitle and event details, navigation, workshop introduction and activities, subscribe call-to-action, pathway figure, speakers, schedule, contact details and reading sources, followed by partner logos.
 
 ## How it works
 
-All content lives in plain text files in [`content/`](content/). A small Python script (`build.py`, standard library only, Python 3) turns them into a single static `index.html`.
+Text and styling live in [`content/`](content/), and the poster artwork and logos live in [`assets/`](assets/). A small Python script (`build.py`, standard library only, Python 3) turns the content into a static `index.html` that references those images.
 
 ```
 impact_website/
 ├── build.py                  # generates index.html from content/
 ├── open                      # starts a local web server (localhost)
 ├── index.html                # GENERATED – do not edit by hand
+├── assets/                   # climate stripes, pathway figure and logos
 └── content/
     ├── intro.txt             # title, subtitle, introduction text
+    ├── event.txt             # event date and location shown in the header
+    ├── activities.txt        # workshop activity cards
     ├── subscribe.txt         # subscribe heading, button label, text
     ├── subscribe_link.txt    # URL the subscribe button points to
     ├── speakers.txt          # speakers
     ├── schedule.txt          # day schedule
+    ├── contact.txt           # contact names and email addresses
     ├── sources.txt           # reading list, grouped by category
     └── style.css             # page styling
 ```
@@ -32,7 +36,7 @@ impact_website/
    ```
 3. View it locally with the `open` script (see below), or host it on any static host, e.g. GitHub Pages.
 
-> Always edit the files in `content/`, never `index.html` – it is overwritten on every build.
+> Edit the files in `content/` or replace images in `assets/`, never edit `index.html` – it is overwritten on every build. Keep `assets/` alongside `index.html` when publishing.
 
 ## View locally (`./open`)
 
@@ -78,7 +82,18 @@ In all files, empty lines and lines starting with `#` are ignored (except in `so
 ### `intro.txt`
 - Line 1: title
 - Line 2: subtitle
-- Remaining text: paragraphs, separated by a blank line
+- Remaining text: introduction paragraphs shown below the navigation, separated by a blank line
+- Wrap words in `**` to make them bold, for example `**society**`
+
+### `event.txt`
+One line with the date and location shown in the header. If these change, also update the text in `subscribe.txt`.
+
+### `activities.txt`
+One activity card per line:
+```
+title | description | icon filename
+```
+Cards appear in the same order as the lines in this file. The icon filename refers to an image in `assets/`, for example `presentations.svg`.
 
 ### `subscribe.txt`
 - Line 1: heading (e.g. "Subscribe now for the 20th of April 2026")
@@ -86,20 +101,27 @@ In all files, empty lines and lines starting with `#` are ignored (except in `so
 - Remaining text: paragraphs, separated by a blank line
 
 ### `subscribe_link.txt`
-A single line with the URL the button links to. Currently the general Google Forms site; replace it with the link to your own form.
+A single line with the URL the button links to.
 
 ### `schedule.txt`
 One session per line:
 ```
 time | session | category
 ```
-The category (`People`, `Politics` or `Technology`) is optional and shows as a colored tag. Sessions containing "To be announced" are shown greyed out.
+The category (`Society`, `Policy` or `Technology`) is optional and shows as a colored tag. The older `People` and `Politics` categories are also supported. Sessions containing "To be announced" are shown greyed out.
 
 ### `speakers.txt`
 One speaker per line:
 ```
 category | name | role, organisation | bio
 ```
+
+### `contact.txt`
+One contact per line:
+```
+name: email
+```
+The email addresses are displayed publicly and link to the visitor's email application.
 
 ### `sources.txt`
 Grouped by category headings, followed by one source per line:
@@ -112,7 +134,7 @@ type | title | url | short description
 
 ## Customizing the look
 
-Colors and layout are in `content/style.css`. The category colors are defined as CSS variables at the top (`--people`, `--politics`, `--tech`).
+Colors and layout are in `content/style.css`. The current category colors are defined as CSS variables at the top (`--society`, `--policy`, `--tech`).
 
 ## Requirements
 

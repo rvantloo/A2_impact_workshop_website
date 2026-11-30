@@ -1,8 +1,8 @@
 # One speaker per line:  category | name | role, organisation | bio
-# Category: People, Politics or Technology. Lines starting with # are ignored.
-People | Speaker One | Role, Organisation | Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-People | Speaker Two | Role, Organisation | Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-Politics | Speaker Three | Role, Organisation | Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-Politics | Speaker Four | Role, Organisation | Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+# Category: Society, Policy or Technology. Lines starting with # are ignored.
+Society | Speaker One | Role, Organisation | Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+Society | Speaker Two | Role, Organisation | Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Policy | Speaker Three | Role, Organisation | Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+Policy | Speaker Four | Role, Organisation | Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 Technology | Speaker Five | Role, Organisation | Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.
 Technology | Speaker Six | Role, Organisation | Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.

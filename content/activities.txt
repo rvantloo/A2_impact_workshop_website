@@ -1,0 +1,4 @@
+# One activity per line: title | description | icon filename in assets/
+Presentations | Listen to presentations from experts (like a sociologist, investor and lobbyist) on their climate impact. | presentations.svg
+Interactive session | Combine their expertise with your input during an interactive session to find where the largest impact lies | interactive-session.svg
+Panel discussion | Discuss your ideas with the main speakers in a closing panel discussion. | panel-discussion.svg

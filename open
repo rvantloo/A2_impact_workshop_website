@@ -9,6 +9,6 @@ cd "$website_dir"
 nohup python -m http.server "$port" >"$log_file" 2>&1 &
 server_pid=$!
 
-echo "ENSO26 website running at http://localhost:${port}/"
+echo "website running at http://localhost:${port}/"
 echo "PID: ${server_pid}"
 echo "Log: ${log_file}"

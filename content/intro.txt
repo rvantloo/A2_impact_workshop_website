@@ -1,5 +1,4 @@
-Making Climate Impact
-A one-day workshop on People, Politics and Technology
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
+The roads towards climate impact
+A one-day workshop on Society, Policy and Technology
+Most scientists agree more climate action is needed, but it is unclear which path leads to the most impact.
+In this workshop, we will tackle this issue by discussing impact pathways through three lenses: **society**, **technology**, and **policy**.
