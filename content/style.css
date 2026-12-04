@@ -22,9 +22,20 @@
   .card { background:#fff; border-radius:8px; padding:1rem; box-shadow:0 1px 4px #0002; }
   .card h3 { margin:.5rem 0 .1rem; }
   .card .role { color:#5f6b66; font-size:.9rem; margin:0 0 .5rem; }
-  .workshop-intro > p { margin:0; padding:1.25rem 1.5rem; border-left:5px solid #df846d; border-radius:0 8px 8px 0; background:#fff; font-size:clamp(1.45rem,3vw,1.65rem); line-height:1.6; text-align:center; white-space:pre-line; }
+  .about-us-contact { margin-top:1rem; overflow-wrap:anywhere; }
+  #about-us > p { margin:0 0 1.5rem; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; font-size:1.1rem; line-height:1.7; }
+  .about-us-grid .card { border-top:4px solid #3a6ea5; transition:transform .18s ease, box-shadow .18s ease; }
+  .about-us-grid .card:nth-child(2) { border-top-color:#df846d; }
+  .about-us-grid .card:nth-child(3) { border-top-color:#2e8b57; }
+  .about-us-grid .card:hover, .about-us-grid .card:focus-within, .activity-card:hover, .activity-card:focus-within { transform:translateY(-3px); box-shadow:0 7px 18px #0002; }
+  @media (prefers-reduced-motion: reduce) {
+    .about-us-grid .card, .activity-card { transition:none; }
+    .about-us-grid .card:hover, .about-us-grid .card:focus-within, .activity-card:hover, .activity-card:focus-within { transform:none; }
+  }
+  .workshop-intro { text-align:left; }
+  .workshop-intro > p { margin:0 0 1rem; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; font-size:clamp(1rem,1.5vw,1.15rem); line-height:1.6; white-space:pre-line; }
   .activities { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1rem; list-style:none; padding:0; margin:1.5rem 0 0; }
-  .activity-card { background:#fff; border-top:4px solid #3a6ea5; border-radius:8px; padding:1.25rem; box-shadow:0 1px 4px #0002; }
+  .activity-card { background:#fff; border-top:4px solid #3a6ea5; border-radius:8px; padding:1.25rem; box-shadow:0 1px 4px #0002; transition:transform .18s ease, box-shadow .18s ease; }
   .activity-card:nth-child(2) { border-color:#df846d; }
   .activity-card:nth-child(3) { border-color:#2e8b57; }
   .activity-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }

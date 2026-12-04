@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builds index.html from the text files in content/. Run: python3 build.py"""
+import json
 import re
 from html import escape as e
 from pathlib import Path
@@ -25,6 +26,12 @@ def cat_class(c):
 def tag(c):
     return f'<span class="tag {cat_class(c)}">{e(c)}</span>' if c else ""
 
+
+visibility = json.loads((C / "visibility.json").read_text(encoding="utf-8"))
+if (not isinstance(visibility, dict)
+        or set(visibility) != {"sources", "schedule", "speakers"}
+        or any(not isinstance(value, bool) for value in visibility.values())):
+    raise ValueError("visibility.json must contain only sources, schedule and speakers as booleans")
 
 # Intro: line 1 title, line 2 subtitle, rest paragraphs
 intro = (C / "intro.txt").read_text(encoding="utf-8").strip().splitlines()
@@ -75,15 +82,25 @@ for l in lines("speakers.txt"):
     cards += (f'<article class="card"><div class="avatar"></div>{tag(c)}'
               f'<h3>{e(name)}</h3><p class="role">{e(role)}</p><p>{e(bio)}</p></article>\n')
 
-# Contacts: name : email
-contacts = ""
-for number, line in enumerate(lines("contact.txt"), 1):
-    name, separator, email = line.partition(":")
-    name, email = name.strip(), email.strip()
-    if (not name or not separator or email.count("@") != 1
+# About us: general text, followed by name | introduction | email
+about_us = lines("about_us.txt")
+if len(about_us) != 4:
+    raise ValueError("about_us.txt must contain one general introduction and three organizer entries")
+about_us_intro = about_us[0]
+about_us_cards = ""
+for number, line in enumerate(about_us[1:], 1):
+    parts = [part.strip() for part in line.split("|", 2)]
+    if len(parts) != 3:
+        raise ValueError(f"Invalid organizer {number}: expected name | introduction | email")
+    name, introduction, email = parts
+    if (not name or not introduction or email.count("@") != 1
             or any(not part for part in email.split("@")) or any(c.isspace() for c in email)):
-        raise ValueError(f"Invalid contact {number}: expected name: email")
-    contacts += f'<li><strong>{e(name)}</strong><a href="mailto:{e(quote(email, safe="@"))}">{e(email)}</a></li>\n'
+        raise ValueError(f"Invalid organizer {number}: expected name | introduction | valid email")
+    about_us_cards += (
+        f'<article class="card"><h3>{e(name)}</h3><p>{e(introduction)}</p>'
+        f'<p class="about-us-contact">contact: '
+        f'<a href="mailto:{e(quote(email, safe="@"))}">{e(email)}</a></p></article>\n'
+    )
 
 # Sources: "# CATEGORY: x" headings, then "type | title | url | description"
 src = ""
@@ -112,6 +129,15 @@ for raw in (C / "sources.txt").read_text(encoding="utf-8").splitlines():
         src += f'<li><div class="source-content">{content}</div></li>\n'
 if open_list:
     src += "</ul>\n"
+
+speakers_html = f'<div class="grid">\n{cards}  </div>' if visibility["speakers"] else "<p>Will be announced.</p>"
+schedule_html = f"""<table>
+    <thead><tr><th>Time</th><th>Session</th><th>Speaker</th></tr></thead>
+    <tbody>
+{rows}    </tbody>
+  </table>""" if visibility["schedule"] else "<p>Will be announced.</p>"
+sources_nav = '  <a href="#sources">Sources</a>\n' if visibility["sources"] else ""
+sources_section = f'<section id="sources">\n  <h2>Sources</h2>\n{src}</section>\n' if visibility["sources"] else ""
 
 # Subscribe: line 1 heading, line 2 button label, rest text
 sub = (C / "subscribe.txt").read_text(encoding="utf-8").strip().splitlines()
@@ -143,14 +169,15 @@ html = f"""<!DOCTYPE html>
   </div>
 </header>
 <nav>
+  <a href="#about-workshop">About the workshop</a>
   <a href="#subscribe">Subscribe</a>
   <a href="#speakers">Speakers</a>
   <a href="#schedule">Schedule</a>
-  <a href="#contact">Contact</a>
-  <a href="#sources">Sources</a>
-</nav>
+  <a href="#about-us">About us</a>
+{sources_nav}</nav>
 <main>
-<section class="workshop-intro" aria-label="Workshop overview">
+<section class="workshop-intro" id="about-workshop" aria-labelledby="about-workshop-title">
+  <h2 id="about-workshop-title">About the workshop</h2>
   {intro_html}
   <ol class="activities">
 {activities}  </ol>
@@ -167,27 +194,19 @@ html = f"""<!DOCTYPE html>
 </section>
 <section id="speakers">
   <h2>Speakers</h2>
-  <div class="grid">
-{cards}  </div>
+  {speakers_html}
 </section>
 <section id="schedule">
   <h2>Schedule</h2>
-  <table>
-    <thead><tr><th>Time</th><th>Session</th><th>Speaker</th></tr></thead>
-    <tbody>
-{rows}    </tbody>
-  </table>
+  {schedule_html}
 </section>
-<section id="contact">
-  <h2>Contact</h2>
-  <p>For questions about the workshop, please feel free to contact us:</p>
-  <ul class="contact-list">
-{contacts}  </ul>
+<section id="about-us">
+  <h2>About us</h2>
+  <p>{e(about_us_intro)}</p>
+  <div class="grid about-us-grid">
+{about_us_cards}  </div>
 </section>
-<section id="sources">
-  <h2>Sources</h2>
-{src}</section>
-</main>
+{sources_section}</main>
 <footer>
   <div class="footer-logos">
     <img src="assets/wur-logo.png" alt="Wageningen University &amp; Research">

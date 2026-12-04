@@ -2,7 +2,7 @@
 
 A simple, dependency-free one-page website for organizing a one-day workshop on making climate impact. The workshop is organized around three categories: **Society**, **Policy** and **Technology**.
 
-The page contains (in order): title, subtitle, calendar download and registration buttons, navigation, workshop introduction and activities, subscribe call-to-action, pathway figure, speakers, schedule, contact details and reading sources, followed by partner logos.
+The page contains (in order): title, subtitle, calendar download and registration buttons, navigation, an About the workshop section with the introduction and activity cards, subscribe call-to-action, pathway figure, speakers, schedule, About us and reading sources, followed by partner logos.
 
 ## How it works
 
@@ -23,8 +23,10 @@ impact_website/
     ├── subscribe_link.txt    # URL the subscribe button points to
     ├── speakers.txt          # speakers
     ├── schedule.txt          # day schedule
-    ├── contact.txt           # contact names and email addresses
+    ├── about_us.txt          # general introduction, organizer bios and emails
+    ├── contact.txt           # legacy file; not used by the build
     ├── sources.txt           # reading list, grouped by category
+    ├── visibility.json       # show or hide speakers, schedule and sources
     └── style.css             # page styling
 ```
 
@@ -78,12 +80,15 @@ Notes:
 
 ## Content file formats
 
-In all files, empty lines and lines starting with `#` are ignored (except in `sources.txt`, see below).
+In text files, empty lines and lines starting with `#` are ignored (except in `sources.txt`, see below).
+
+### `visibility.json`
+Set `speakers`, `schedule` and `sources` independently to `true` or `false`. When `speakers` or `schedule` is `false`, the section displays "Will be announced." When `sources` is `false`, its section and navigation link are hidden entirely. Run `python3 build.py` after changing these settings.
 
 ### `intro.txt`
 - Line 1: title
 - Line 2: subtitle
-- Remaining text: introduction paragraphs shown below the navigation, separated by a blank line
+- Remaining text: introduction paragraphs shown in the About the workshop section, separated by a blank line
 - Wrap words in `**` to make them bold, for example `**society**`
 
 ### `event.txt`
@@ -120,12 +125,16 @@ One speaker per line:
 category | name | role, organisation | bio
 ```
 
+### `about_us.txt`
+- Line 1: general text about the organizers and the workshop
+- Lines 2–4: one organizer per line:
+  ```
+  name | introduction | email
+  ```
+The email is displayed below each introduction with a `contact:` label and links to the visitor's email application.
+
 ### `contact.txt`
-One contact per line:
-```
-name: email
-```
-The email addresses are displayed publicly and link to the visitor's email application.
+This legacy file is no longer read by the build. Organizer names, introductions and emails are now in `about_us.txt`.
 
 ### `sources.txt`
 Grouped by category headings, followed by one source per line:
