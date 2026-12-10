@@ -4,7 +4,7 @@ import json
 import re
 from html import escape as e
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).parent
 C = ROOT / "content"
@@ -25,6 +25,26 @@ def cat_class(c):
 
 def tag(c):
     return f'<span class="tag {cat_class(c)}">{e(c)}</span>' if c else ""
+
+
+def format_intro(text):
+    parts = re.split(r"(\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^) \n]+\))", text)
+    rendered = []
+    for part in parts:
+        if part.startswith("**") and part.endswith("**"):
+            rendered.append(f"<strong>{e(part[2:-2])}</strong>")
+        elif part.startswith("["):
+            match = re.fullmatch(r"\[([^\]\n]+)\]\(([^)\s]+)\)", part)
+            label, url = match.groups()
+            parsed_url = urlsplit(url)
+            if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
+                raise ValueError(f"Invalid intro link URL: {url!r}; expected an absolute HTTP(S) URL")
+            rendered.append(
+                f'<a href="{e(url)}" target="_blank" rel="noopener">{e(label)}</a>'
+            )
+        else:
+            rendered.append(e(part))
+    return "".join(rendered)
 
 
 visibility = json.loads((C / "visibility.json").read_text(encoding="utf-8"))
@@ -48,10 +68,48 @@ paras = ["\n".join(line.strip() for line in p.strip().splitlines())
          for p in "\n".join(intro[2:]).split("\n\n") if p.strip()]
 intro_html = ""
 for p in paras:
-    parts = re.split(r"(\*\*[^*\n]+\*\*)", p)
-    text = "".join(f"<strong>{e(part[2:-2])}</strong>" if i % 2 else e(part)
-                   for i, part in enumerate(parts))
-    intro_html += f"<p>{text}</p>"
+    detail_lines = p.splitlines()
+    details = {}
+    detail_titles = {}
+    extras = []
+    is_event_details = any(
+        re.match(r"- \*\*(What|When|Where)\??\*\*:", line) for line in detail_lines
+    )
+    if is_event_details:
+        for line in detail_lines:
+            match = re.fullmatch(r"- \*\*(What|When|Where)\??\*\*:\s*(.*)", line)
+            if match:
+                detail_title, value = match.groups()
+                label = detail_title.rstrip("?")
+                if label in details:
+                    raise ValueError(f"Duplicate {label!r} field in intro event details")
+                details[label] = value
+                detail_titles[label] = detail_title
+            elif line.startswith("+ "):
+                extras.append(line[2:])
+            elif line.strip():
+                raise ValueError(f"Invalid intro event detail line: {line!r}")
+        if set(details) != {"What", "When", "Where"}:
+            raise ValueError("Intro event details must include What, When and Where")
+        extras_html = ""
+        if extras:
+            extras_html = (
+                '<article class="event-detail"><h3>Extras</h3><ul>'
+                + "".join(
+                f"<li>{format_intro(extra)}</li>" for extra in extras
+                )
+                + "</ul></article>\n"
+            )
+        intro_html += (
+            '<div class="event-details" aria-label="Workshop details">\n'
+            f'<article class="event-detail"><h3>{e(detail_titles["What"])}</h3><p>{format_intro(details["What"])}</p></article>\n'
+            f'<article class="event-detail"><h3>{e(detail_titles["When"])}</h3><p>{format_intro(details["When"])}</p></article>\n'
+            f'<article class="event-detail"><h3>{e(detail_titles["Where"])}</h3><p>{format_intro(details["Where"])}</p></article>\n'
+            f'{extras_html}'
+            '</div>\n'
+        )
+    else:
+        intro_html += f"<p>{format_intro(p)}</p>"
 
 # Workshop activities: title | description | icon filename
 activities = ""

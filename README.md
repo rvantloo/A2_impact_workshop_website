@@ -90,6 +90,8 @@ Set `speakers`, `schedule` and `sources` independently to `true` or `false`. Whe
 - Line 2: subtitle
 - Remaining text: introduction paragraphs shown in the About the workshop section, separated by a blank line
 - Wrap words in `**` to make them bold, for example `**society**`
+- Use `[link text](https://example.com)` to add an external hyperlink.
+- A paragraph containing `- **What?**:`, `- **When?**:` and `- **Where?**:` lines is displayed as event-detail cards. The question marks are optional. Optional lines starting with `+ ` appear in a separate Extras card.
 
 ### `event.txt`
 One line with the date and location shown in the calendar download button. If these change, also update the text in `subscribe.txt` and replace `assets/workshop.ics` with an updated calendar invite. The invite is publicly downloadable.

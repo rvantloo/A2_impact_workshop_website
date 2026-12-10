@@ -41,6 +41,14 @@
   }
   .workshop-intro { text-align:left; }
   .workshop-intro > p { margin:0 0 1rem; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; font-size:clamp(1rem,1.5vw,1.15rem); line-height:1.6; white-space:pre-line; }
+  .event-details { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:1.25rem 0 1.5rem; }
+  .event-detail { min-width:0; padding:1rem; background:#fff; border-radius:8px; box-shadow:0 1px 4px #0002; }
+  .event-detail h3 { margin:0 0 .5rem; }
+  .event-detail p { margin:0; }
+  .event-detail ul { margin:.75rem 0 0; padding-left:1.25rem; }
+  .event-detail li + li { margin-top:.25rem; }
+  @media (max-width:900px) { .event-details { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:550px) { .event-details { grid-template-columns:1fr; } }
   .activities { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1rem; list-style:none; padding:0; margin:1.5rem 0 0; }
   .activity-card { background:#fff; border-top:4px solid #3a6ea5; border-radius:8px; padding:1.25rem; box-shadow:0 1px 4px #0002; transition:transform .18s ease, box-shadow .18s ease; }
   .activity-card:nth-child(2) { border-color:#df846d; }
@@ -103,7 +111,13 @@
 <main>
 <section class="workshop-intro" id="about-workshop" aria-labelledby="about-workshop-title">
   <h2 id="about-workshop-title">About the workshop</h2>
-  <p><strong>Where does climate impact really happen?</strong></p><p>Most scientists agree more climate action needs to be taken. However, it is unclear which path leads to the most impact. In this workshop, we will tackle this issue by discussing impact pathways through three lenses: <strong>society</strong>, <strong>technology</strong>, and <strong>policy</strong>.</p><p>This workshop is for climate researchers and others interested in the topic. Participants will explore two questions: how much influence each of the three domains can have on its own, and how the domains interact with one another. For example, how much can policy achieve when politicians face re-election at least every four years? How much influence do lobbying, demonstrations, and legal action have on political decisions? How far can innovation go in a competitive market, and how can society and policy help accelerate it?</p><p>We will explore these questions through presentations from speakers across the three domains, like a behavioural scientist, an investor, and a politician. We use your input during an interactive session, and end with a panel discussion. By the end of the day, you will have a clearer understanding of the potential climate impact of each domain and how these impact pathways interact.</p>
+  <p><strong>Where does climate impact really happen?</strong></p><div class="event-details" aria-label="Workshop details">
+<article class="event-detail"><h3>What</h3><p>A full-day workshop on climate impact of society, policy and technology</p></article>
+<article class="event-detail"><h3>When</h3><p>20 April 2027</p></article>
+<article class="event-detail"><h3>Where</h3><p>Wageningen Campus, <a href="https://maps.app.goo.gl/yaELyq6axH171TkB7" target="_blank" rel="noopener">Forum building</a> Room 222</p></article>
+<article class="event-detail"><h3>Extras</h3><ul><li>Coffee/tea, lunch and drinks</li><li>0.3 ECTS for SENSE students</li></ul></article>
+</div>
+<p>Most scientists agree more climate action needs to be taken. However, it is unclear which path leads to the most impact. In this workshop, we will tackle this issue by discussing impact pathways through three lenses: <strong>society</strong>, <strong>technology</strong>, and <strong>policy</strong>.</p><p>This workshop is for climate researchers and others interested in the topic. Participants will explore two questions: how much influence each of the three domains can have on its own, and how the domains interact with one another. For example, how much can policy achieve when politicians face re-election at least every four years? How much influence do lobbying, demonstrations, and legal action have on political decisions? How far can innovation go in a competitive market, and how can society and policy help accelerate it?</p><p>We will explore these questions through presentations from speakers across the three domains, like a behavioural scientist, an investor, and a politician. We use your input during an interactive session, and end with a panel discussion. By the end of the day, you will have a clearer understanding of the potential climate impact of each domain and how these impact pathways interact.</p>
   <ol class="activities">
 <li class="activity-card"><div class="activity-header"><span class="activity-number" aria-hidden="true">1</span><img class="activity-icon" src="assets/presentations.svg" alt=""></div><h3>Presentations</h3><p>Listen to presentations from experts (like a sociologist, investor and lobbyist) on how their respective fields can contribute to climate action.</p></li>
 <li class="activity-card"><div class="activity-header"><span class="activity-number" aria-hidden="true">2</span><img class="activity-icon" src="assets/interactive-session.svg" alt=""></div><h3>Interactive session</h3><p>Combine expert&#x27;s expertise with your input during an interactive session to find where the largest impact lies.</p></li>
