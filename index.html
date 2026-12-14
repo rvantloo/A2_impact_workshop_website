@@ -61,7 +61,13 @@
   .contact-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1rem; list-style:none; padding:0; }
   .contact-list li { background:#fff; border-radius:8px; padding:1rem; box-shadow:0 1px 4px #0002; overflow-wrap:anywhere; }
   .contact-list strong, .contact-list a { display:block; }
-  .avatar { width:56px; height:56px; border-radius:50%; background:#cfd8d3; float:right; }
+  .speaker-grid { align-items:start; }
+  .speaker-card summary { position:relative; cursor:pointer; list-style:none; padding-right:1.5rem; }
+  .speaker-card summary::-webkit-details-marker { display:none; }
+  .speaker-card summary::after { content:"+"; position:absolute; top:0; right:0; font-size:1.4rem; line-height:1; }
+  .speaker-card[open] summary::after { content:"-"; }
+  .speaker-card summary:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .speaker-card .role { display:block; }
   h3.cat { margin-top:1.5rem; }
   ul.sources { list-style:none; padding:0; }
   ul.sources li { background:#fff; margin:.5rem 0; border-radius:8px; box-shadow:0 1px 4px #0002; }
@@ -136,7 +142,11 @@
 </section>
 <section id="speakers">
   <h2>Speakers</h2>
-  <p>Will be announced.</p>
+  <div class="grid speaker-grid">
+<details class="card speaker-card"><summary><span class="tag society">Society</span><h3>Hannah Prins</h3><span class="role">Climate activist, jurist, and writer</span></summary><p>Hannah Prins has extensive knowledge and experience in demonstrating. At the same time she tries to break through social bubbles with her Dutch podcast ‘Bubbles!’. Impressively, she also has written a Dutch book (‘Je bent jong en je wil wat’). At the workshop we want to talk to her about the effect of demonstrating on politics and on the society. Demonstrating may shift boundaries of what we see as normal, which gives space for the silent majority to change their opinions. Or: does it lead to enhanced polarisation? Find out at the 20th of April!</p></details>
+<details class="card speaker-card"><summary><span class="tag society">Society</span><h3>Prof. Esther Papies</h3><span class="role">Professor Behaviour Change, Radboud University</span></summary><p>Professor Esther Papies is an expert in behaviour change in the domains of health and climate change. She combines psychology with system and behaviour change for a better future within planetary boundaries. During the workshop, she will show us how to create motivation for societal change among different actor in society, and how individual and systems change interact through advocacy, policy and innovation.</p></details>
+<article class="card"><h3>More to follow</h3><p>More speakers will be announced later.</p></article>
+  </div>
 </section>
 <section id="schedule">
   <h2>Schedule</h2>
@@ -159,5 +169,22 @@
   </div>
   <p>The roads towards climate impact</p>
 </footer>
+<script>
+  document.querySelectorAll(".speaker-card").forEach((card) => {
+    const summary = card.querySelector("summary");
+    let pinned = false;
+    summary.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") card.open = true;
+    });
+    card.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "touch" && !pinned) card.open = false;
+    });
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      pinned = !pinned;
+      card.open = pinned;
+    });
+  });
+</script>
 </body>
 </html>

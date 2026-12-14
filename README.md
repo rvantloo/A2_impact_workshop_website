@@ -126,6 +126,7 @@ One speaker per line:
 ```
 category | name | role, organisation | bio
 ```
+Biographies expand on hover or when the speaker is clicked or activated by keyboard. A "More to follow" card appears after the speakers.
 
 ### `about_us.txt`
 - Line 1: general text about the organizers and the workshop

@@ -137,8 +137,9 @@ for l in lines("schedule.txt"):
 cards = ""
 for l in lines("speakers.txt"):
     c, name, role, bio = ([x.strip() for x in l.split("|", 3)] + ["", "", "", ""])[:4]
-    cards += (f'<article class="card"><div class="avatar"></div>{tag(c)}'
-              f'<h3>{e(name)}</h3><p class="role">{e(role)}</p><p>{e(bio)}</p></article>\n')
+    cards += (f'<details class="card speaker-card"><summary>{tag(c)}'
+              f'<h3>{e(name)}</h3><span class="role">{e(role)}</span></summary>'
+              f'<p>{e(bio)}</p></details>\n')
 
 # About us: general text, followed by name | introduction | email
 about_us = lines("about_us.txt")
@@ -188,7 +189,10 @@ for raw in (C / "sources.txt").read_text(encoding="utf-8").splitlines():
 if open_list:
     src += "</ul>\n"
 
-speakers_html = f'<div class="grid">\n{cards}  </div>' if visibility["speakers"] else "<p>Will be announced.</p>"
+speakers_html = (f'<div class="grid speaker-grid">\n{cards}'
+                 '<article class="card"><h3>More to follow</h3>'
+                 '<p>More speakers will be announced later.</p></article>\n'
+                 '  </div>') if visibility["speakers"] else "<p>Will be announced.</p>"
 schedule_html = f"""<table>
     <thead><tr><th>Time</th><th>Session</th><th>Speaker</th></tr></thead>
     <tbody>
@@ -272,6 +276,23 @@ html = f"""<!DOCTYPE html>
   </div>
   <p>{e(title)}</p>
 </footer>
+<script>
+  document.querySelectorAll(".speaker-card").forEach((card) => {{
+    const summary = card.querySelector("summary");
+    let pinned = false;
+    summary.addEventListener("pointerenter", (event) => {{
+      if (event.pointerType !== "touch") card.open = true;
+    }});
+    card.addEventListener("pointerleave", (event) => {{
+      if (event.pointerType !== "touch" && !pinned) card.open = false;
+    }});
+    summary.addEventListener("click", (event) => {{
+      event.preventDefault();
+      pinned = !pinned;
+      card.open = pinned;
+    }});
+  }});
+</script>
 </body>
 </html>
 """
